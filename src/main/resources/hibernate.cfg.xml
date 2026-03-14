@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+    "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+    "http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+    <session-factory>
+
+        <!-- =============================================
+             DATABASE CONNECTION (H2 In-Memory)
+             No setup needed — DB auto-creates on run
+             ============================================= -->
+        <property name="hibernate.connection.driver_class">org.h2.Driver</property>
+        <property name="hibernate.connection.url">jdbc:h2:mem:retaildb;DB_CLOSE_DELAY=-1</property>
+        <property name="hibernate.connection.username">sa</property>
+        <property name="hibernate.connection.password"></property>
+
+        <!-- =============================================
+             HIBERNATE DIALECT
+             ============================================= -->
+        <property name="hibernate.dialect">org.hibernate.dialect.H2Dialect</property>
+
+        <!-- =============================================
+             SCHEMA AUTO-CREATION
+             create-drop = creates table on start, drops on end
+             update      = keeps data between runs
+             ============================================= -->
+        <property name="hibernate.hbm2ddl.auto">create-drop</property>
+
+        <!-- =============================================
+             SHOW SQL IN CONSOLE
+             ============================================= -->
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+
+        <!-- =============================================
+             ENTITY MAPPING
+             ============================================= -->
+        <mapping class="com.retail.entity.Product"/>
+
+    </session-factory>
+</hibernate-configuration>
